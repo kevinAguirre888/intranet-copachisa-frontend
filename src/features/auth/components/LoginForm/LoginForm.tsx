@@ -1,8 +1,11 @@
 import type { SyntheticEvent } from "react";
 import { Button, FieldError, Form, InputGroup, Label, TextField } from "@heroui/react";
-import { MdMailOutline, MdOutlineCleaningServices, MdLockOutline, MdLogin } from "react-icons/md";
+import { useState } from "react";
+import { MdMailOutline, MdOutlineCleaningServices, MdLockOutline, MdLogin, MdVisibility, MdVisibilityOff } from "react-icons/md";
 
 const LoginForm = () => {
+  const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+
   const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
   };
@@ -33,7 +36,7 @@ const LoginForm = () => {
         <Label className="font-medium text-zinc-700">
           Correo electrónico
         </Label>
-        <InputGroup className="h-12 w-full rounded-xl bg-gray-50 transition-colors hover:bg-gray-100">
+        <InputGroup className="h-12 w-full rounded-xl bg-gray-50 transition-colors hover:bg-gray-100 focus-within:border-copachisa focus-within:ring-2 focus-within:ring-copachisa has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:focus-within:ring-2 has-[[aria-invalid=true]]:focus-within:ring-danger">
           <InputGroup.Prefix>
             <MdMailOutline className="size-4 text-zinc-500" aria-hidden="true" />
           </InputGroup.Prefix>
@@ -47,20 +50,40 @@ const LoginForm = () => {
         <FieldError />
       </TextField>
 
-      <TextField name="password" type="password" isRequired className="w-full">
+      <TextField
+        name="password"
+        type={isPasswordVisible ? "text" : "password"}
+        isRequired
+        className="w-full"
+      >
         <Label className="font-medium text-zinc-700">
           Contraseña
         </Label>
-        <InputGroup className="h-12 w-full rounded-xl bg-gray-50 transition-colors hover:bg-gray-100">
+        <InputGroup className="h-12 w-full rounded-xl bg-gray-50 transition-colors hover:bg-gray-100 focus-within:border-copachisa focus-within:ring-2 focus-within:ring-copachisa has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:focus-within:ring-2 has-[[aria-invalid=true]]:focus-within:ring-danger">
           <InputGroup.Prefix>
             <MdLockOutline className="size-4 text-zinc-500" aria-hidden="true" />
           </InputGroup.Prefix>
           <InputGroup.Input
-            type="password"
+            type={isPasswordVisible ? "text" : "password"}
             className="w-full"
             placeholder="Ingresa tu contraseña"
             autoComplete="current-password"
           />
+          <InputGroup.Suffix className="pe-0">
+            <Button
+              type="button"
+              isIconOnly
+              aria-label={isPasswordVisible ? "Ocultar contraseña" : "Mostrar contraseña"}
+              aria-pressed={isPasswordVisible}
+              size="sm"
+              variant="ghost"
+              onPress={() => setIsPasswordVisible((visible) => !visible)}
+            >
+              {isPasswordVisible
+                ? <MdVisibilityOff className="size-4" aria-hidden="true" />
+                : <MdVisibility className="size-4" aria-hidden="true" />}
+            </Button>
+          </InputGroup.Suffix>
         </InputGroup>
         <FieldError />
       </TextField>
