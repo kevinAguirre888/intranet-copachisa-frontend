@@ -1,5 +1,5 @@
 import { Outlet } from "react-router";
-import bgHero from "@/assets/images/bg-seccion-hero.webp";
+import bgAuth from "@/assets/images/bg-auth.webp";
 
 export const AuthLayout = () => {
   return (
@@ -7,7 +7,7 @@ export const AuthLayout = () => {
 
       <main
         className="relative flex min-h-0 flex-1 items-center justify-center bg-cover bg-center px-4"
-        style={{ backgroundImage: `url(${bgHero})` }}
+        style={{ backgroundImage: `url(${bgAuth})` }}
       >
         <div className="absolute inset-0 bg-black/60" aria-hidden="true" />
 
