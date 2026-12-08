@@ -18,17 +18,24 @@ const ModuleCard = ({
 }: ModuleCardProps) => {
   const content = (
     <>
-      <span
-        className={`inline-flex rounded-xl p-3 ${
-          disabled ? "bg-slate-100" : "bg-copachisa/20"
-        }`}
-      >
-        <Icon
-          size={24}
-          className={disabled ? "text-slate-400" : "text-[#25282A]"}
-          aria-hidden="true"
-        />
-      </span>
+      <div className="flex w-full items-start justify-between gap-3">
+        <span
+          className={`inline-flex rounded-xl p-3 ${
+            disabled ? "bg-slate-100" : "bg-copachisa"
+          }`}
+        >
+          <Icon
+            size={24}
+            className={disabled ? "text-slate-400" : "text-[#25282A]"}
+            aria-hidden="true"
+          />
+        </span>
+        {disabled && (
+          <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">
+            Próximamente
+          </span>
+        )}
+      </div>
 
       <div className="min-w-0">
         <p
