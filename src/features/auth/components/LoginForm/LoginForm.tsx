@@ -1,11 +1,26 @@
-import type { SyntheticEvent } from "react";
-import { Button, FieldError, Form, InputGroup, Label, TextField } from "@heroui/react";
-import { useState } from "react";
-import { MdOutlinePersonOutline, MdOutlineCleaningServices, MdLockOutline, MdLogin, MdVisibility, MdVisibilityOff } from "react-icons/md";
-import logoCopachisaCompleto from "@/assets/images/logo-copachisa-completo.png";
-import { useLogin } from "../../hooks/useLogin";
+import { useState, type SyntheticEvent } from "react";
+import {
+  Button,
+  FieldError,
+  Form,
+  InputGroup,
+  Label,
+  TextField,
+} from "@heroui/react";
+import {
+  MdLockOutline,
+  MdLogin,
+  MdOutlineCleaningServices,
+  MdOutlinePersonOutline,
+  MdVisibility,
+  MdVisibilityOff,
+} from "react-icons/md";
 import { useNavigate } from "react-router";
+
+import logoCopachisaCompleto from "@/assets/images/logo-copachisa-completo.png";
 import { guardarToken } from "@/shared/api/client";
+
+import { useLogin } from "../../hooks/useLogin";
 
 const LoginForm = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -44,18 +59,14 @@ const LoginForm = () => {
           Inicio de sesión
         </h1>
 
-        <TextField
-          name="username"
-          type="text"
-          isRequired
-          className="w-full"
-        >
-          <Label className="font-medium text-zinc-700">
-            Usuario
-          </Label>
-          <InputGroup className="h-12 w-full rounded-xl bg-slate-50 transition-colors hover:bg-slate-100 focus-within:border-copachisa focus-within:ring-2 focus-within:ring-copachisa has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:focus-within:ring-2 has-[[aria-invalid=true]]:focus-within:ring-danger">
+        <TextField name="username" type="text" isRequired className="w-full">
+          <Label className="font-medium text-zinc-700">Usuario</Label>
+          <InputGroup className="h-12 w-full rounded-xl bg-slate-50 transition-colors hover:bg-slate-100 focus-within:border-copachisa focus-within:ring-2 focus-within:ring-copachisa has-aria-invalid:border-danger has-aria-invalid:focus-within:ring-2 has-aria-invalid:focus-within:ring-danger">
             <InputGroup.Prefix>
-              <MdOutlinePersonOutline className="size-4 text-zinc-500" aria-hidden="true" />
+              <MdOutlinePersonOutline
+                className="size-4 text-zinc-500"
+                aria-hidden="true"
+              />
             </InputGroup.Prefix>
             <InputGroup.Input
               type="text"
@@ -73,12 +84,13 @@ const LoginForm = () => {
           isRequired
           className="w-full"
         >
-          <Label className="font-medium text-zinc-700">
-            Contraseña
-          </Label>
+          <Label className="font-medium text-zinc-700">Contraseña</Label>
           <InputGroup className="h-12 w-full rounded-xl bg-slate-50 transition-colors hover:bg-slate-100 focus-within:border-copachisa focus-within:ring-2 focus-within:ring-copachisa has-aria-invalid:border-danger has-aria-invalid:focus-within:ring-2 has-aria-invalid:focus-within:ring-danger">
             <InputGroup.Prefix>
-              <MdLockOutline className="size-4 text-zinc-500" aria-hidden="true" />
+              <MdLockOutline
+                className="size-4 text-zinc-500"
+                aria-hidden="true"
+              />
             </InputGroup.Prefix>
             <InputGroup.Input
               type={isPasswordVisible ? "text" : "password"}
@@ -90,15 +102,21 @@ const LoginForm = () => {
               <Button
                 type="button"
                 isIconOnly
-                aria-label={isPasswordVisible ? "Ocultar contraseña" : "Mostrar contraseña"}
+                aria-label={
+                  isPasswordVisible
+                    ? "Ocultar contraseña"
+                    : "Mostrar contraseña"
+                }
                 aria-pressed={isPasswordVisible}
                 size="sm"
                 variant="ghost"
                 onPress={() => setIsPasswordVisible((visible) => !visible)}
               >
-                {isPasswordVisible
-                  ? <MdVisibilityOff className="size-4" aria-hidden="true" />
-                  : <MdVisibility className="size-4" aria-hidden="true" />}
+                {isPasswordVisible ? (
+                  <MdVisibilityOff className="size-4" aria-hidden="true" />
+                ) : (
+                  <MdVisibility className="size-4" aria-hidden="true" />
+                )}
               </Button>
             </InputGroup.Suffix>
           </InputGroup>
