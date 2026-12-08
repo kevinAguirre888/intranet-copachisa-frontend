@@ -1,3 +1,4 @@
+import { Avatar } from "@heroui/react";
 import { Link } from "react-router";
 import logoCopachisa from "@/assets/images/logo-copachisa-simbolo-blanco.png";
 
@@ -13,12 +14,11 @@ const HomeHeader = () => {
           />
         </Link>
 
-        <div
-          className="flex h-10 w-10 items-center justify-center rounded-full border border-white/15 bg-white/10 font-bold text-white"
-          aria-label="Perfil de usuario FH"
-        >
-          FH
-        </div>
+        <Avatar size="md" aria-label="Perfil de usuario FH">
+          <Avatar.Fallback className="border-none bg-gradient-to-br from-amber-400 to-purple-600 font-bold text-white">
+            FH
+          </Avatar.Fallback>
+        </Avatar>
       </div>
     </header>
   );
