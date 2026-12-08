@@ -3,12 +3,26 @@ import { Button, FieldError, Form, InputGroup, Label, TextField } from "@heroui/
 import { useState } from "react";
 import { MdOutlinePersonOutline, MdOutlineCleaningServices, MdLockOutline, MdLogin, MdVisibility, MdVisibilityOff } from "react-icons/md";
 import logoCopachisaCompleto from "@/assets/images/logo-copachisa-completo.png";
+import { useLogin } from "../../hooks/useLogin";
+import { useNavigate } from "react-router";
+import { guardarToken } from "@/shared/api/client";
 
 const LoginForm = () => {
   const [isPasswordVisible, setIsPasswordVisible] = useState(false);
+  const { login, cargando, error } = useLogin();
+  const navigate = useNavigate();
 
-  const handleSubmit = (event: SyntheticEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: SyntheticEvent<HTMLFormElement>) => {
     event.preventDefault();
+
+    const datos = new FormData(event.currentTarget);
+    const username = String(datos.get("username") ?? "");
+    const password = String(datos.get("password") ?? "");
+    const token = await login(username, password);
+    if (token) {
+      guardarToken(token.access_token);
+      navigate("/");
+    }
   };
 
   return (
@@ -17,7 +31,7 @@ const LoginForm = () => {
         <img
           src={logoCopachisaCompleto}
           alt="Copachisa - Calidad que construye prestigio; Experiencia que da resultados."
-          className="h-auto w-full max-w-[260px] object-contain"
+          className="h-auto w-full max-w-65 object-contain"
         />
       </div>
 
@@ -91,14 +105,13 @@ const LoginForm = () => {
           <FieldError />
         </TextField>
 
+        {error && (
+          <p role="alert" className="w-full text-sm font-medium text-danger">
+            {error}
+          </p>
+        )}
+
         <div className="mt-2 flex w-full gap-2">
-          <Button
-            type="submit"
-            className="h-12 flex-1 rounded-xl bg-copachisa px-4 font-bold text-black transition hover:bg-copachisa/85"
-          >
-            <MdLogin size={22} />
-            Entrar
-          </Button>
           <Button
             type="reset"
             variant="secondary"
@@ -106,6 +119,14 @@ const LoginForm = () => {
           >
             <MdOutlineCleaningServices size={22} />
             Limpiar
+          </Button>
+          <Button
+            type="submit"
+            isPending={cargando}
+            className="h-12 flex-1 rounded-xl bg-copachisa px-4 font-bold text-black transition hover:bg-copachisa/85"
+          >
+            <MdLogin size={22} />
+            Entrar
           </Button>
         </div>
       </Form>
