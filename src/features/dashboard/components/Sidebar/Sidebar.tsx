@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdOutlineAssignment, MdOutlineDashboard } from "react-icons/md";
+import { MdOutlineDashboard } from "react-icons/md";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarSection, type SidebarSectionProps } from "./SidebarSection";
 import { SidebarUser } from "./SidebarUser";
@@ -11,16 +11,6 @@ const sections: SidebarSectionProps[] = [
     title: "General",
     items: [
       { label: "Resumen", icon: <MdOutlineDashboard className={iconClass} /> },
-    ],
-  },
-  {
-    title: "Administración",
-    items: [
-      {
-        label: "Evaluaciones",
-        icon: <MdOutlineAssignment className={iconClass} />,
-        to: "/dashboard/evaluaciones",
-      },
     ],
   },
 ];
