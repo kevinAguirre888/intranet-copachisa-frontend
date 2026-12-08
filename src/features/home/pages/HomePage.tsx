@@ -33,21 +33,21 @@ const HomePage = () => {
   return (
     <>
       <HomeHeader />
-      <main className="flex min-h-[calc(100vh-5.5rem)] items-center bg-zinc-200/75 px-4 py-12">
+      <main className="flex min-h-[calc(100vh-5.5rem)] items-center bg-slate-100 px-4 py-12">
         <div className="mx-auto w-full max-w-7xl">
           <div className="mb-6 text-left">
-            <p className="text-sm font-bold uppercase tracking-[0.2em] text-amber-700">
+            <p className="inline-flex rounded-full bg-copachisa/20 px-3 py-1 text-xs font-bold uppercase tracking-[0.16em] text-[#25282A]">
               Encuestas
             </p>
-            <h1 className="mt-1 text-3xl/tight font-bold text-zinc-900 sm:text-4xl">
+            <h1 className="mt-3 text-3xl/tight font-bold tracking-tight text-[#25282A] sm:text-4xl">
               Encuestas disponibles
             </h1>
-            <p className="mt-2 text-zinc-500">
+            <p className="mt-2 text-slate-600">
               Selecciona una encuesta para comenzar
             </p>
           </div>
 
-          <div className="grid w-full grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
             {modules.map((module) => (
               <ModuleCard key={module.title} {...module} />
             ))}
