@@ -76,7 +76,7 @@ const LoginForm = () => {
           <Label className="font-medium text-zinc-700">
             Contraseña
           </Label>
-          <InputGroup className="h-12 w-full rounded-xl bg-slate-50 transition-colors hover:bg-slate-100 focus-within:border-copachisa focus-within:ring-2 focus-within:ring-copachisa has-[[aria-invalid=true]]:border-danger has-[[aria-invalid=true]]:focus-within:ring-2 has-[[aria-invalid=true]]:focus-within:ring-danger">
+          <InputGroup className="h-12 w-full rounded-xl bg-slate-50 transition-colors hover:bg-slate-100 focus-within:border-copachisa focus-within:ring-2 focus-within:ring-copachisa has-aria-invalid:border-danger has-aria-invalid:focus-within:ring-2 has-aria-invalid:focus-within:ring-danger">
             <InputGroup.Prefix>
               <MdLockOutline className="size-4 text-zinc-500" aria-hidden="true" />
             </InputGroup.Prefix>
