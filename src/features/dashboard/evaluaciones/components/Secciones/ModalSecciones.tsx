@@ -59,7 +59,7 @@ export const ModalSecciones = ({
               </Surface>
             </Modal.Body>
             <Modal.Footer>
-              <Button className="text-black bg-copachisa hover:bg-copachisa/85">
+              <Button>
                 Crear sección
               </Button>
             </Modal.Footer>

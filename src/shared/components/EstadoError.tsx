@@ -32,7 +32,7 @@ export const EstadoError = ({
       {onReintentar && (
         <Button
           onPress={onReintentar}
-          className="mt-6 w-full bg-copachisa text-black hover:bg-copachisa/90"
+          className="mt-6 w-full"
         >
           Reintentar
         </Button>

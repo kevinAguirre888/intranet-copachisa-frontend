@@ -46,7 +46,6 @@ export const ConfirmarEstado = ({
             </Button>
             <Button
               onPress={confirmar}
-              className="text-black bg-copachisa hover:bg-copachisa/85"
             >
               Confirmar
             </Button>

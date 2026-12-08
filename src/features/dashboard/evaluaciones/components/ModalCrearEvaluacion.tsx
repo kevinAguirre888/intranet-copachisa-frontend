@@ -110,7 +110,6 @@ export const ModalCrearEvaluacion = ({ abierto, onCerrar, onCrear }: Props) => {
               <Button
                 onPress={crear}
                 isDisabled={tituloInvalido || guardando}
-                className="text-black bg-copachisa hover:bg-copachisa/85"
               >
                 Crear evaluación
               </Button>

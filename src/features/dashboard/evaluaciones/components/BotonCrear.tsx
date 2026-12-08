@@ -10,7 +10,6 @@ export const BotonCrear = ({ onPress }: Props) => {
     <Button
       aria-label="Crear evaluación"
       onPress={onPress}
-      className="bg-copachisa text-black hover:bg-copachisa/85"
     >
       <MdAdd />
       Crear evaluación

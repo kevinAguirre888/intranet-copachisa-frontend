@@ -16,7 +16,6 @@ export const DropdownFiltros = () => {
     <Dropdown isOpen={abierto} onOpenChange={setAbierto}>
       <Button
         aria-label="Filtros"
-        className="bg-copachisa text-black hover:bg-copachisa/85"
       >
         <MdFilterAlt />
         Filtrar evaluaciones

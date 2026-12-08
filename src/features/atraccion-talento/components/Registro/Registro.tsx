@@ -133,7 +133,7 @@ const Registro = () => {
 
                     <Button
                         type="submit"
-                        className="w-fit rounded-lg bg-copachisa px-6 font-bold text-zinc-900 hover:bg-copachisa/85 md:col-span-2"
+                        className="w-fit px-6 md:col-span-2"
                     >
                         Registrar mi perfil
                     </Button>
