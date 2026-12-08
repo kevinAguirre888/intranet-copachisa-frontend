@@ -6,6 +6,7 @@ import DashboardLayout from "@/features/dashboard/layouts/DashboardLayout";
 import AtraccionTalentoPage from "@/features/atraccion-talento/pages/AtraccionTalentoPage";
 import { EvaluacionesPage } from "@/features/dashboard/evaluaciones/pages/EvaluacionesPage";
 import { PrevisualizacionEvaluacionPage } from "@/features/dashboard/evaluaciones/pages/PrevisualizacionEvaluacionPage";
+import { ObjetivosPage } from "@/features/dashboard/cierre-objetivos/pages/ObjetivosPage";
 
 export const router = createBrowserRouter([
   {
@@ -19,6 +20,12 @@ export const router = createBrowserRouter([
     path: "dashboard",
     Component: DashboardLayout,
     children: [
+      {
+        path: "objetivos",
+        children: [
+          { index: true, Component: ObjetivosPage}
+        ]
+      },
       {
         path: "evaluaciones",
         children: [
