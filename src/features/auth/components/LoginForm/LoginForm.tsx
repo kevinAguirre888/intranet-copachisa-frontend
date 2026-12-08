@@ -31,17 +31,10 @@ const LoginForm = () => {
         </h1>
 
         <TextField
-          name="email"
-          type="email"
+          name="username"
+          type="text"
           isRequired
           className="w-full"
-          validate={(value) => {
-            if (value && !/^[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}$/i.test(value)) {
-              return "Ingresa un correo electrónico válido.";
-            }
-
-            return null;
-          }}
         >
           <Label className="font-medium text-zinc-700">
             Usuario
@@ -51,10 +44,10 @@ const LoginForm = () => {
               <MdOutlinePersonOutline className="size-4 text-zinc-500" aria-hidden="true" />
             </InputGroup.Prefix>
             <InputGroup.Input
-              type="email"
+              type="text"
               className="w-full"
               placeholder="Ingresa tu usuario de LINK"
-              autoComplete="email"
+              autoComplete="username"
             />
           </InputGroup>
           <FieldError />
