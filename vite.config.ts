@@ -5,8 +5,8 @@ import { fileURLToPath, URL } from 'node:url'
 
 export default defineConfig({
   plugins: [react(), tailwindcss()],
-  base: '/intranet-copachisa-frontend/',
-  resolve: {
+/*   base: '/intranet-copachisa-frontend/',
+ */  resolve: {
     alias: {
       '@': fileURLToPath(new URL('./src', import.meta.url)),
     },
