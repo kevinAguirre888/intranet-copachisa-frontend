@@ -1,10 +1,12 @@
 import { createBrowserRouter } from "react-router";
 
-import LandingLayout from "@/features/landing/layouts/LandingLayout";
+import { AuthLayout } from "@/features/auth/layouts/AuthLayout";
 import DashboardLayout from "@/features/dashboard/layouts/DashboardLayout";
+import LandingLayout from "@/features/landing/layouts/LandingLayout";
 
 import AtraccionTalentoPage from "@/features/atraccion-talento/pages/AtraccionTalentoPage";
 import { EvaluacionesPage } from "@/features/dashboard/evaluaciones/pages/EvaluacionesPage";
+import LoginPage from "@/features/auth/pages/LoginPage";
 import { PrevisualizacionEvaluacionPage } from "@/features/dashboard/evaluaciones/pages/PrevisualizacionEvaluacionPage";
 
 export const router = createBrowserRouter([
@@ -15,6 +17,16 @@ export const router = createBrowserRouter([
       { index: true, Component: AtraccionTalentoPage }
     ]
   },
+  {
+      path: "auth",
+      Component: AuthLayout,
+      children: [
+        {
+          path: "login",
+          Component: LoginPage,
+        },
+      ],
+    },
   {
     path: "dashboard",
     Component: DashboardLayout,
@@ -35,5 +47,5 @@ export const router = createBrowserRouter([
 ],
   {
     basename: import.meta.env.BASE_URL,
-  }
+  },
 );
