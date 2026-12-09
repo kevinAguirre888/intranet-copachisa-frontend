@@ -1,13 +1,12 @@
-import { MdOutlineWorkspacePremium, MdPeople, MdSchool, MdWork } from "react-icons/md";
-import HomeHeader from "@/features/home/components/HomeHeader/HomeHeader";
+import { MdOutlineTrackChanges, MdPeople, MdSchool, MdWork } from "react-icons/md";
 import ModuleCard from "@/features/home/components/ModuleCard/ModuleCard";
 
 const modules = [
   {
     title: "Cierre de objetivos",
     description: "Registra y califica el cumplimiento de tus objetivos anuales",
-    icon: MdOutlineWorkspacePremium,
-    to: "/evaluaciones",
+    icon: MdOutlineTrackChanges,
+    to: "/dashboard/capital-humano/objetivos",
   },
   {
     title: "Evaluación 360",
@@ -32,7 +31,6 @@ const modules = [
 const HomePage = () => {
   return (
     <>
-      <HomeHeader />
       <main className="flex min-h-[calc(100vh-5.5rem)] items-center bg-slate-100 px-4 py-12">
         <div className="mx-auto w-full max-w-7xl">
           <div className="mb-6 text-left">
