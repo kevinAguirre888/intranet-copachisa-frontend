@@ -1,7 +1,7 @@
 import type { IconType } from "react-icons";
 import { Link } from "react-router";
 
-type ModuleCardProps = {
+type CardModuloProps = {
   title: string;
   description: string;
   icon: IconType;
@@ -9,13 +9,13 @@ type ModuleCardProps = {
   disabled?: boolean;
 };
 
-const ModuleCard = ({
+export const CardModulo = ({
   title,
   description,
   icon: Icon,
   to,
   disabled = false,
-}: ModuleCardProps) => {
+}: CardModuloProps) => {
   const content = (
     <>
       <div className="flex w-full items-start justify-between gap-3">
@@ -45,9 +45,7 @@ const ModuleCard = ({
         >
           {title}
         </p>
-        <p className="mt-1 text-slate-600">
-          {description}
-        </p>
+        <p className="mt-1 text-slate-600">{description}</p>
       </div>
     </>
   );
@@ -72,5 +70,3 @@ const ModuleCard = ({
     </Link>
   );
 };
-
-export default ModuleCard;
