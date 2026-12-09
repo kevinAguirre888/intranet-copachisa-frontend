@@ -29,21 +29,11 @@ export const router = createBrowserRouter(
       path: "dashboard",
       Component: DashboardLayout,
       children: [
-        /* {
-        path: "evaluaciones",
-        children: [
-          { index: true, Component: EvaluacionesPage },
-          {
-            path: ":idEvaluacion/previsualizacion",
-            Component: PrevisualizacionEvaluacionPage,
-          },
-        ],
-      }, */
+        {
+          path: "capital-humano",
+          Component: HomePage,
+        },
       ],
-    },
-    {
-      path: "/home",
-      Component: HomePage,
     },
   ],
   {
