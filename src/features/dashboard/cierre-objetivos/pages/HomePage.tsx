@@ -1,5 +1,5 @@
 import { MdOutlineTrackChanges, MdPeople, MdSchool, MdWork } from "react-icons/md";
-import ModuleCard from "@/features/home/components/ModuleCard/ModuleCard";
+import { CardModulo } from "@/features/dashboard/cierre-objetivos/components/CardModulo";
 
 const modules = [
   {
@@ -47,7 +47,7 @@ const HomePage = () => {
 
           <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
             {modules.map((module) => (
-              <ModuleCard key={module.title} {...module} />
+              <CardModulo key={module.title} {...module} />
             ))}
           </div>
         </div>
