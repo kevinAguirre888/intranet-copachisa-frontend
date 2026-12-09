@@ -36,7 +36,7 @@ const LoginForm = () => {
     const token = await login(username, password);
     if (token) {
       guardarToken(token.access_token);
-      navigate("/");
+      navigate("/dashboard");
     }
   };
 

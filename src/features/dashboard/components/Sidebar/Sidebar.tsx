@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdOutlineDashboard } from "react-icons/md";
+import { MdOutlineTrackChanges } from "react-icons/md";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarSection, type SidebarSectionProps } from "./SidebarSection";
 import { SidebarUser } from "./SidebarUser";
@@ -8,9 +8,9 @@ const iconClass = "size-5 shrink-0";
 
 const sections: SidebarSectionProps[] = [
   {
-    title: "General",
+    title: "Capital Humano",
     items: [
-      { label: "Resumen", icon: <MdOutlineDashboard className={iconClass} /> },
+      { label: "Cierre de objetivos", icon: <MdOutlineTrackChanges className={iconClass} />, to: "/dashboard/capital-humano/objetivos" },
     ],
   },
 ];
