@@ -142,7 +142,6 @@ export const ModalEditarSeccion = ({ seccion, onCerrar, onGuardar }: Props) => {
               <Button
                 onPress={guardar}
                 isDisabled={formularioInvalido}
-                className="text-black bg-copachisa hover:bg-copachisa/85"
               >
                 Actualizar sección
               </Button>

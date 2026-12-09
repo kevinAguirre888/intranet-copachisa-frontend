@@ -3,5 +3,16 @@
 
 
 @theme {
-    --color-copachisa: #ffc71e
+    --color-copachisa: #ffc71e;
+}
+
+
+@layer components {
+    .button--primary {
+        --button-bg: var(--color-copachisa); /* Color de fondo */
+        --button-bg-hover: color-mix(in srgb, var(--color-copachisa) 80%, transparent); /* Color cuando se pasa el mouse por encima */
+        --button-bg-pressed: color-mix(in srgb, var(--color-copachisa) 80%, transparent); /* Color cuando está presionado */
+        --button-fg: #000; /* Color en texto e iconos */
+        --focus: var(--color-copachisa); /* Color de focus cuando se navega con teclado */
+    }
 }

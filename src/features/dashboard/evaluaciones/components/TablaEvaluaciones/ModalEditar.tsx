@@ -95,7 +95,6 @@ export const ModalEditar = ({ evaluacion, onCerrar, onGuardar }: Props) => {
               <Button
                 onPress={guardar}
                 isDisabled={tituloInvalido}
-                className="text-black bg-copachisa hover:bg-copachisa/85"
               >
                 Actualizar evaluación
               </Button>
