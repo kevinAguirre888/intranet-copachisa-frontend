@@ -11,7 +11,7 @@ import type { ObjetivoRead } from "../types/objetivos";
  */
 export const useObjetivosEmpleado = () => {
   const [objetivos, setObjetivos] = useState<ObjetivoRead[]>([]);
-  const [cargando, setCargando] = useState(false);
+  const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
   // Se consulta una sola vez al montar el componente
