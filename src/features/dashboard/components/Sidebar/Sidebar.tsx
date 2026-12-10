@@ -16,7 +16,9 @@ const sections: SidebarSectionProps[] = [
 ];
 
 export const Sidebar = () => {
-  const [expanded, setExpanded] = useState(false);
+  const [hover, setExpanded] = useState(false);
+  const [menuAbierto, setMenuAbierto] = useState(false);
+  const expanded = hover || menuAbierto;
 
   return (
     <div className="relative z-50 h-screen w-20 shrink-0">
@@ -39,7 +41,7 @@ export const Sidebar = () => {
             <SidebarSection key={section.title} {...section} />
           ))}
         </nav>
-        <SidebarUser />
+        <SidebarUser onMenuOpenChange={setMenuAbierto} />
       </aside>
     </div>
   );
