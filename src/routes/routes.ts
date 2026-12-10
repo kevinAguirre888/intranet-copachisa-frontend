@@ -6,8 +6,8 @@ import { LandingLayout } from "@/features/landing/layouts/LandingLayout";
 
 import { AtraccionTalentoPage } from "@/features/atraccion-talento/pages/AtraccionTalentoPage";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
-import HomePage from "@/features/dashboard/cierre-objetivos/pages/HomePage";
-import { ObjetivosPage } from "@/features/dashboard/cierre-objetivos/pages/ObjetivosPage";
+import DesempenoPage from "@/features/dashboard/desempeno/pages/DesempenoPage";
+import { ObjetivosPage } from "@/features/dashboard/desempeno/cierre-objetivos/pages/ObjetivosPage";
 
 export const router = createBrowserRouter(
   [
@@ -33,7 +33,7 @@ export const router = createBrowserRouter(
         {
           path: "capital-humano",
           children: [
-            { index: true, Component: HomePage },
+            { index: true, Component: DesempenoPage },
             {
               path: "objetivos",
               children: [{ index: true, Component: ObjetivosPage }],
