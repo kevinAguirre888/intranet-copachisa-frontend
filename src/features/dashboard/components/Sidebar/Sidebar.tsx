@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdOutlineTrackChanges } from "react-icons/md";
+import { MdMoving, MdOutlineTrackChanges } from "react-icons/md";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarSection, type SidebarSectionProps } from "./SidebarSection";
 import { SidebarUser } from "./SidebarUser";
@@ -10,7 +10,17 @@ const sections: SidebarSectionProps[] = [
   {
     title: "Capital Humano",
     items: [
-      { label: "Cierre de objetivos", icon: <MdOutlineTrackChanges className={iconClass} />, to: "/dashboard/capital-humano/objetivos" },
+      {
+        label: "Desempeño",
+        icon: <MdMoving className={iconClass} />,
+        children: [
+          {
+            label: "Objetivos",
+            icon: <MdOutlineTrackChanges className={iconClass} />,
+            to: "/dashboard/capital-humano/objetivos",
+          },
+        ],
+      },
     ],
   },
 ];
@@ -18,17 +28,23 @@ const sections: SidebarSectionProps[] = [
 export const Sidebar = () => {
   const [hover, setExpanded] = useState(false);
   const [menuAbierto, setMenuAbierto] = useState(false);
+  const [expandedKeys, setExpandedKeys] = useState<Set<string>>(new Set());
   const expanded = hover || menuAbierto;
+
+  const cerrarDropdowns = () => {
+    setExpanded(false);
+    setExpandedKeys(new Set());
+  };
 
   return (
     <div className="relative z-50 h-screen w-20 shrink-0">
       <aside
         data-expanded={expanded}
         onMouseEnter={() => setExpanded(true)}
-        onMouseLeave={() => setExpanded(false)}
+        onMouseLeave={cerrarDropdowns}
         onFocus={() => setExpanded(true)}
         onBlur={(e) => {
-          if (!e.currentTarget.contains(e.relatedTarget)) setExpanded(false);
+          if (!e.currentTarget.contains(e.relatedTarget)) cerrarDropdowns();
         }}
         className="group/sidebar absolute inset-y-0 left-0 flex w-20 flex-col overflow-hidden bg-zinc-950 transition-[width] duration-200 ease-out data-[expanded=true]:w-72 data-[expanded=true]:shadow-2xl"
       >
@@ -38,7 +54,12 @@ export const Sidebar = () => {
           className="flex flex-1 flex-col gap-6 overflow-y-auto overflow-x-hidden p-4"
         >
           {sections.map((section) => (
-            <SidebarSection key={section.title} {...section} />
+            <SidebarSection
+              key={section.title}
+              {...section}
+              expandedKeys={expandedKeys}
+              onExpandedChange={setExpandedKeys}
+            />
           ))}
         </nav>
         <SidebarUser onMenuOpenChange={setMenuAbierto} />

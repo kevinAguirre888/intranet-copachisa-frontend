@@ -28,7 +28,7 @@ const modules = [
   },
 ];
 
-const HomePage = () => {
+const DesempenoPage = () => {
   return (
     <>
       <main className="flex min-h-[calc(100vh-5.5rem)] items-center bg-slate-100 px-4 py-12">
@@ -56,4 +56,4 @@ const HomePage = () => {
   );
 };
 
-export default HomePage;
+export default DesempenoPage;
