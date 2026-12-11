@@ -6,8 +6,8 @@ import { LandingLayout } from "@/features/landing/layouts/LandingLayout";
 
 import { AtraccionTalentoPage } from "@/features/atraccion-talento/pages/AtraccionTalentoPage";
 import { LoginPage } from "@/features/auth/pages/LoginPage";
-import DesempenoPage from "@/features/dashboard/cierre-objetivos/pages/DesempenoPage";
-import { ObjetivosPage } from "@/features/dashboard/cierre-objetivos/pages/ObjetivosPage";
+import DesempenoPage from "@/features/dashboard/desempeno/pages/DesempenoPage";
+import { ObjetivosPage } from "@/features/dashboard/desempeno/cierre-objetivos/pages/ObjetivosPage";
 
 export const router = createBrowserRouter(
   [

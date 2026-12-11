@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdMoving, MdOutlineTrackChanges } from "react-icons/md";
+import { MdMoving, MdOutlineTrackChanges, MdOutline360 } from "react-icons/md";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarSection, type SidebarSectionProps } from "./SidebarSection";
 import { SidebarUser } from "./SidebarUser";
@@ -18,6 +18,10 @@ const sections: SidebarSectionProps[] = [
             label: "Objetivos",
             icon: <MdOutlineTrackChanges className={iconClass} />,
             to: "/dashboard/capital-humano/objetivos",
+          },
+          {
+            label: "Evaluación 360°",
+            icon: <MdOutline360 className={iconClass} />,
           },
         ],
       },

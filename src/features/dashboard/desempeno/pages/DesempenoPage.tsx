@@ -1,5 +1,5 @@
-import { MdOutlineTrackChanges, MdPeople, MdSchool, MdWork } from "react-icons/md";
-import { CardModulo } from "@/features/dashboard/cierre-objetivos/components/CardModulo";
+import { MdOutlineTrackChanges, MdOutline360, MdEmojiEvents, MdBalance } from "react-icons/md";
+import { CardModulo } from "@/features/dashboard/desempeno/components/CardModulo";
 
 const modules = [
   {
@@ -9,21 +9,21 @@ const modules = [
     to: "/dashboard/capital-humano/objetivos",
   },
   {
-    title: "Evaluación 360",
     description: "Responde tu encuesta",
-    icon: MdPeople,
+    title: "Evaluación 360°",
+    icon: MdOutline360,
     disabled: true,
   },
   {
-    title: "Módulo 3",
+    title: "Atracción de talento",
     description: "TBD",
-    icon: MdSchool,
+    icon: MdEmojiEvents,
     disabled: true,
   },
   {
-    title: "Módulo 4",
+    title: "Portal de ética",
     description: "TBD",
-    icon: MdWork,
+    icon: MdBalance,
     disabled: true,
   },
 ];
