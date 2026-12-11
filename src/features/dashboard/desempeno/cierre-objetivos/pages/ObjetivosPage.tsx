@@ -1,11 +1,12 @@
 import { BotonCrear } from "../components/BotonCrear";
 import { DropdownFiltros } from "../components/DropdownFiltros";
+import { EstadoError } from "@/shared/components/EstadoError";
 import { SkeletonTablaObjetivos } from "../components/TablaObjetivos/SkeletonTablaObjetivos";
 import { TablaObjetivos } from "../components/TablaObjetivos/TablaObjetivos";
 import { useObjetivosEmpleado } from "../hooks/useObjetivos";
 
 export const ObjetivosPage = () => {
-  const { objetivos, cargando, error } = useObjetivosEmpleado();
+  const { objetivos, cargando, error, recargar } = useObjetivosEmpleado();
 
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-4 p-6">
@@ -14,7 +15,7 @@ export const ObjetivosPage = () => {
       </div>
 
       {cargando && <SkeletonTablaObjetivos />}
-      {error && <p className="text-danger">{error}</p>}
+      {error && <EstadoError mensaje={error} onReintentar={recargar} />}
 
       {!cargando && !error && (
         <TablaObjetivos
