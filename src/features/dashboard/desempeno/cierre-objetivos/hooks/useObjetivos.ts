@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { obtenerObjetivosEmpleado } from "../api/objetivos";
 import type { ObjetivoRead } from "../types/objetivos";
 
@@ -8,28 +8,29 @@ import type { ObjetivoRead } from "../types/objetivos";
  * @returns objetivos - Lista de objetivos (vacía mientras carga o si hay error).
  * @returns cargando - true mientras se hace la petición.
  * @returns error - Mensaje de error, o null si todo salió bien.
+ * @returns recargar - Vuelve a consultar los objetivos (para reintentar tras un error).
  */
 export const useObjetivosEmpleado = () => {
   const [objetivos, setObjetivos] = useState<ObjetivoRead[]>([]);
   const [cargando, setCargando] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Se consulta una sola vez al montar el componente
-  useEffect(() => {
-    const cargar = async () => {
-      setCargando(true);
-      setError(null);
-      try {
-        const data = await obtenerObjetivosEmpleado();
-        setObjetivos(data);
-      } catch {
-        setError("No se pudieron cargar los objetivos.");
-      } finally {
-        setCargando(false);
-      }
-    };
-    cargar();
+  const cargar = useCallback(async () => {
+    setCargando(true);
+    setError(null);
+    try {
+      const data = await obtenerObjetivosEmpleado();
+      setObjetivos(data);
+    } catch {
+      setError("No fue posible cargar tus objetivos.");
+    } finally {
+      setCargando(false);
+    }
   }, []);
 
-  return { objetivos, cargando, error };
+  useEffect(() => {
+    cargar();
+  }, [cargar]);
+
+  return { objetivos, cargando, error, recargar: cargar };
 };
