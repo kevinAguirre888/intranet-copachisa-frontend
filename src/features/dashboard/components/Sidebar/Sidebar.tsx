@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdMoving, MdOutlineTrackChanges, MdOutline360 } from "react-icons/md";
+import { MdMoving, MdOutlineTrackChanges, MdOutline360, MdEmojiEvents, MdBalance } from "react-icons/md";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarSection, type SidebarSectionProps } from "./SidebarSection";
 import { SidebarUser } from "./SidebarUser";
@@ -22,6 +22,14 @@ const sections: SidebarSectionProps[] = [
           {
             label: "Evaluación 360°",
             icon: <MdOutline360 className={iconClass} />,
+          },
+          {
+            label: "Atracción de talento",
+            icon: <MdEmojiEvents className={iconClass} />,
+          },
+          {
+            label: "Portal de ética",
+            icon: <MdBalance className={iconClass} />,
           },
         ],
       },
