@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdMoving, MdOutlineTrackChanges, MdOutline360, MdEmojiEvents, MdBalance } from "react-icons/md";
+import { MdMoving, MdOutlineTrackChanges, MdOutline360 } from "react-icons/md";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarSection, type SidebarSectionProps } from "./SidebarSection";
 import { SidebarUser } from "./SidebarUser";

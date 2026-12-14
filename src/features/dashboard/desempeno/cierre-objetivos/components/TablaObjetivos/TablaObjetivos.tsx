@@ -64,7 +64,11 @@ export const TablaObjetivos = ({
   }));
 
   const renderFila = (fila: Fila) => (
-    <Table.Row id={fila.id} textValue={fila.descripcion}>
+    <Table.Row
+      id={fila.id}
+      textValue={fila.descripcion}
+      className={cn(fila.objetivo !== undefined && "fila-padre")}
+    >
       <Table.Cell textValue={fila.descripcion}>
         {({ hasChildItems, isDisabled, isExpanded, isTreeColumn }) => (
           <span className="flex items-start gap-1">
@@ -80,7 +84,7 @@ export const TablaObjetivos = ({
                 <MdChevronRight
                   aria-hidden="true"
                   className={cn(
-                    "size-4 text-muted transition-transform duration-150",
+                    "size-4 text-zinc-700 transition-transform duration-150",
                     isExpanded && "rotate-90",
                   )}
                 />
@@ -107,7 +111,7 @@ export const TablaObjetivos = ({
             size="sm"
             variant="ghost"
           >
-            <MdEdit aria-hidden="true" className="size-4" />
+            <MdEdit aria-hidden="true" className="size-4 text-zinc-700" />
           </Button>
           <Dropdown.Popover>
             <Dropdown.Menu onAction={(key) => manejarAccion(key, fila)}>
@@ -125,7 +129,7 @@ export const TablaObjetivos = ({
 
   return (
     <>
-      <Table>
+      <Table className="tabla-objetivos">
         <Table.ScrollContainer>
           <Table.Content
             aria-label="Objetivos y tareas"

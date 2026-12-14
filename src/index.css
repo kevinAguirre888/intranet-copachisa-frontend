@@ -15,4 +15,40 @@
         --button-fg: #000; /* Color en texto e iconos */
         --focus: var(--color-copachisa); /* Color de focus cuando se navega con teclado */
     }
+
+    .tabla-objetivos {
+        @apply border border-zinc-950 bg-zinc-950;
+        
+        & .table__header {
+            @apply bg-zinc-950
+        }
+
+        & .table__column {
+            @apply text-white font-bold
+        }
+
+        /* Color de las filas padre (objetivos) */
+        & .fila-padre .table__cell {
+            @apply bg-zinc-200;
+        }
+
+        & .table__row:hover, /* Hover de la fila */
+        & .table__row[data-hovered="true"] { 
+            @apply bg-zinc-100;
+
+            & .table__cell {
+            @apply bg-zinc-100;
+            }
+        }
+
+        & .fila-padre:hover .table__cell, /* Hover de las filas padre */
+        & .fila-padre[data-hovered="true"] .table__cell {
+            @apply bg-zinc-300;
+        }
+
+        & .table__column { /* Elimina divisores de columnas */
+            @apply text-white font-bold;
+            @apply before:hidden after:hidden border-x-0;
+        }
+    }
 }
