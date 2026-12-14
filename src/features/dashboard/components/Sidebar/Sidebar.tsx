@@ -23,14 +23,6 @@ const sections: SidebarSectionProps[] = [
             label: "Evaluación 360°",
             icon: <MdOutline360 className={iconClass} />,
           },
-          {
-            label: "Atracción de talento",
-            icon: <MdEmojiEvents className={iconClass} />,
-          },
-          {
-            label: "Portal de ética",
-            icon: <MdBalance className={iconClass} />,
-          },
         ],
       },
     ],
