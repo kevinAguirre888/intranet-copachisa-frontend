@@ -64,7 +64,11 @@ export const TablaObjetivos = ({
   }));
 
   const renderFila = (fila: Fila) => (
-    <Table.Row id={fila.id} textValue={fila.descripcion}>
+    <Table.Row
+      id={fila.id}
+      textValue={fila.descripcion}
+      className={cn(fila.objetivo !== undefined && "fila-padre")}
+    >
       <Table.Cell textValue={fila.descripcion}>
         {({ hasChildItems, isDisabled, isExpanded, isTreeColumn }) => (
           <span className="flex items-start gap-1">
@@ -125,7 +129,7 @@ export const TablaObjetivos = ({
 
   return (
     <>
-      <Table>
+      <Table className="tabla-objetivos">
         <Table.ScrollContainer>
           <Table.Content
             aria-label="Objetivos y tareas"
