@@ -84,7 +84,7 @@ export const TablaObjetivos = ({
                 <MdChevronRight
                   aria-hidden="true"
                   className={cn(
-                    "size-4 text-muted transition-transform duration-150",
+                    "size-4 text-zinc-700 transition-transform duration-150",
                     isExpanded && "rotate-90",
                   )}
                 />
@@ -111,7 +111,7 @@ export const TablaObjetivos = ({
             size="sm"
             variant="ghost"
           >
-            <MdEdit aria-hidden="true" className="size-4" />
+            <MdEdit aria-hidden="true" className="size-4 text-zinc-700" />
           </Button>
           <Dropdown.Popover>
             <Dropdown.Menu onAction={(key) => manejarAccion(key, fila)}>
