@@ -53,10 +53,10 @@ export const LineaTiempoDesempeno = () => {
       </h2>
 
       <div className="overflow-x-auto scroll-smooth">
-        <div className="relative min-w-[720px]">
+        <div className="relative min-w-180">
           <svg
             aria-hidden="true"
-            className="absolute inset-x-0 top-0 z-0 h-[104px] w-full"
+            className="absolute inset-x-0 top-0 z-0 h-26 w-full"
             fill="none"
             preserveAspectRatio="none"
             viewBox="0 -24 720 104"
@@ -113,7 +113,7 @@ export const LineaTiempoDesempeno = () => {
       </div>
       <div
         aria-live="polite"
-        className="mt-5 flex min-h-[84px] flex-col justify-center rounded-xl border border-slate-100 bg-slate-50 px-6 py-4"
+        className="mt-5 flex min-h-21 flex-col justify-center rounded-xl border border-slate-100 bg-slate-50 px-6 py-4"
       >
         <p className="text-sm font-semibold text-[#25282A]">
           {processSteps[activeStep].title}
