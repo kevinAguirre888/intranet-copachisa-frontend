@@ -113,7 +113,7 @@ export const LineaTiempoDesempeno = () => {
       </div>
       <div
         aria-live="polite"
-        className="mt-5 min-h-[84px] rounded-xl border border-slate-100 bg-slate-50 px-4 py-3"
+        className="mt-5 flex min-h-[84px] flex-col justify-center rounded-xl border border-slate-100 bg-slate-50 px-6 py-4"
       >
         <p className="text-sm font-semibold text-[#25282A]">
           {processSteps[activeStep].title}

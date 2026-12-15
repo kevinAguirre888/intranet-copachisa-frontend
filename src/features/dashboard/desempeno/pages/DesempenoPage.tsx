@@ -5,27 +5,17 @@ import { LineaTiempoDesempeno } from "@/features/dashboard/desempeno/components/
 const modules = [
   {
     title: "Objetivos",
-    description: "Registra y califica el cumplimiento de tus objetivos anuales",
+    description: "Planea tus metas SMART, da seguimiento y evalúa tu cumplimiento anual",
     icon: MdOutlineTrackChanges,
     to: "/dashboard/capital-humano/objetivos",
+    weight: "70%",
   },
   {
-    description: "Responde tu encuesta",
+    description: "Evalúa competencias clave y conductas organizacionales de tu equipo",
     title: "Evaluación 360°",
     icon: MdOutline360,
     disabled: true,
-  },
-  {
-    title: "Atracción de talento",
-    description: "TBD",
-    icon: MdEmojiEvents,
-    disabled: true,
-  },
-  {
-    title: "Portal de ética",
-    description: "TBD",
-    icon: MdBalance,
-    disabled: true,
+    weight: "30%",
   },
 ];
 
