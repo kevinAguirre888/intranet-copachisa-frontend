@@ -4,27 +4,39 @@ import logoGreatPlaceToWork from "@/assets/images/logo-great-place-to-work.png";
 const processSteps = [
   {
     title: "Planeación de objetivos",
-    description: "Define las metas y resultados esperados para el ciclo.",
+    period: "Ene - Feb",
+    description:
+      "Define y acuerda con tu líder tus objetivos anuales en cascada bajo la metodología SMART (hasta 7 objetivos sumando 100% de peso) y las tareas para lograrlos.",
   },
   {
     title: "Revisión de Objetivos y Estructura",
-    description: "Revisa los objetivos y su alineación con la estructura.",
+    period: "Jul",
+    description:
+      "Da seguimiento formal a medio año sobre el avance de tus metas y valida que tu estructura en el sistema (obra, departamento, líder o equipo) esté actualizada.",
   },
   {
     title: "Evaluación 360°",
-    description: "Recopila perspectivas de las personas con quienes colaboras.",
+    period: "Oct",
+    description:
+      "Evalúa tus competencias clave (Profesionalismo, Planeación, Comunicación, Servicio, Accountability y Trabajo en equipo) a través de tu líder, pares y clientes internos (30% del resultado).",
   },
   {
     title: "Evaluación de objetivos",
-    description: "Valora el avance y cumplimiento de los objetivos definidos.",
+    period: "Ene",
+    description:
+      "Realiza tu autoevaluación de cierre contra lo planeado y valida tus resultados finales en sesión con tu coordinador (70% del resultado).",
   },
   {
     title: "Calibración",
-    description: "Alinea los criterios de evaluación y la consistencia de resultados.",
+    period: "Feb",
+    description:
+      "Los coordinadores revisan y comparan los resultados bajo estándares corporativos para definir las calificaciones finales (Más, Sólidamente o Menos Efectivo).",
   },
   {
     title: "Retroalimentación",
-    description: "Comparte resultados y oportunidades de desarrollo.",
+    period: "Mar - Abr",
+    description:
+      "Revisa tus resultados finales con tu coordinador, identifica fortalezas y áreas de mejora, conoce tu bono o incremento por mérito y aprueba los objetivos del nuevo ciclo.",
   },
 ];
 
@@ -91,6 +103,9 @@ export const LineaTiempoDesempeno = () => {
                 <span className="mt-2 max-w-28 text-xs leading-snug text-[#25282A]">
                   {step.title}
                 </span>
+                <span className="mt-1 text-xs font-medium text-slate-400">
+                  {step.period}
+                </span>
               </li>
             ))}
           </ol>
@@ -98,7 +113,7 @@ export const LineaTiempoDesempeno = () => {
       </div>
       <div
         aria-live="polite"
-        className="mt-5 min-h-16 rounded-xl border border-slate-100 bg-slate-50 px-4 py-3"
+        className="mt-5 min-h-[84px] rounded-xl border border-slate-100 bg-slate-50 px-4 py-3"
       >
         <p className="text-sm font-semibold text-[#25282A]">
           {processSteps[activeStep].title}
