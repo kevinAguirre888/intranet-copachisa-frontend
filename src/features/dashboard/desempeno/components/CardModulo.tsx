@@ -7,6 +7,7 @@ type CardModuloProps = {
   icon: IconType;
   to?: string;
   disabled?: boolean;
+  weight?: string;
 };
 
 export const CardModulo = ({
@@ -15,6 +16,7 @@ export const CardModulo = ({
   icon: Icon,
   to,
   disabled = false,
+  weight,
 }: CardModuloProps) => {
   const content = (
     <>
@@ -30,10 +32,25 @@ export const CardModulo = ({
             aria-hidden="true"
           />
         </span>
-        {disabled && (
-          <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">
-            Próximamente
-          </span>
+        {(weight || disabled) && (
+          <div className="flex items-center gap-2">
+            {weight && (
+              <span
+                className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-semibold ${
+                  disabled
+                    ? "bg-slate-100 text-slate-500"
+                    : "bg-zinc-950 text-white"
+                }`}
+              >
+                {weight}
+              </span>
+            )}
+            {disabled && (
+              <span className="shrink-0 rounded-full bg-slate-100 px-2.5 py-1 text-xs font-semibold text-slate-500">
+                Próximamente
+              </span>
+            )}
+          </div>
         )}
       </div>
 

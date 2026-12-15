@@ -1,30 +1,21 @@
 import { MdOutlineTrackChanges, MdOutline360, MdEmojiEvents, MdBalance } from "react-icons/md";
 import { CardModulo } from "@/features/dashboard/desempeno/components/CardModulo";
+import { LineaTiempoDesempeno } from "@/features/dashboard/desempeno/components/LineaTiempoDesempeno";
 
 const modules = [
   {
-    title: "Cierre de objetivos",
-    description: "Registra y califica el cumplimiento de tus objetivos anuales",
+    title: "Objetivos",
+    description: "Planea tus metas SMART, da seguimiento y evalúa tu cumplimiento anual",
     icon: MdOutlineTrackChanges,
     to: "/dashboard/capital-humano/objetivos",
+    weight: "Peso: 70%",
   },
   {
-    description: "Responde tu encuesta",
+    description: "Evalúa competencias clave y conductas organizacionales de tu equipo",
     title: "Evaluación 360°",
     icon: MdOutline360,
     disabled: true,
-  },
-  {
-    title: "Atracción de talento",
-    description: "TBD",
-    icon: MdEmojiEvents,
-    disabled: true,
-  },
-  {
-    title: "Portal de ética",
-    description: "TBD",
-    icon: MdBalance,
-    disabled: true,
+    weight: "Peso: 30%",
   },
 ];
 
@@ -38,12 +29,14 @@ const DesempenoPage = () => {
               Capital humano
             </p>
             <h1 className="mt-3 text-3xl/tight font-bold tracking-tight text-[#25282A] sm:text-4xl">
-              Desempeño
+              Administración del Desempeño
             </h1>
             <p className="mt-2 text-slate-600">
               Selecciona un criterio de evaluación
             </p>
           </div>
+
+          <LineaTiempoDesempeno />
 
           <div className="grid w-full grid-cols-1 gap-5 sm:grid-cols-2">
             {modules.map((module) => (
