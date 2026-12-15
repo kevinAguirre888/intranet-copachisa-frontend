@@ -8,14 +8,14 @@ const modules = [
     description: "Planea tus metas SMART, da seguimiento y evalúa tu cumplimiento anual",
     icon: MdOutlineTrackChanges,
     to: "/dashboard/capital-humano/objetivos",
-    weight: "70%",
+    weight: "Peso: 70%",
   },
   {
     description: "Evalúa competencias clave y conductas organizacionales de tu equipo",
     title: "Evaluación 360°",
     icon: MdOutline360,
     disabled: true,
-    weight: "30%",
+    weight: "Peso: 30%",
   },
 ];
 
