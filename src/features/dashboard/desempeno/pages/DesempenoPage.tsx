@@ -1,4 +1,4 @@
-import { MdOutlineTrackChanges, MdOutline360, MdEmojiEvents, MdBalance } from "react-icons/md";
+import { MdOutlineTrackChanges, MdOutline360 } from "react-icons/md";
 import { CardModulo } from "@/features/dashboard/desempeno/components/CardModulo";
 import { LineaTiempoDesempeno } from "@/features/dashboard/desempeno/components/LineaTiempoDesempeno";
 
