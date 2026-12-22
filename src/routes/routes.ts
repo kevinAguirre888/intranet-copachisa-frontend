@@ -9,6 +9,7 @@ import { LoginPage } from "@/features/auth/pages/LoginPage";
 import { CapitalHumanoPage } from "@/features/dashboard/capital-humano/pages/CapitalHumanoPage";
 import DesempenoPage from "@/features/dashboard/desempeno/pages/DesempenoPage";
 import { ObjetivosPage } from "@/features/dashboard/desempeno/cierre-objetivos/pages/ObjetivosPage";
+import { HomePage } from "@/features/dashboard/landing/pages/HomePage";
 
 export const router = createBrowserRouter(
   [
@@ -31,6 +32,7 @@ export const router = createBrowserRouter(
       path: "dashboard",
       Component: DashboardLayout,
       children: [
+        { index: true, Component: HomePage },
         {
           path: "capital-humano",
           children: [
