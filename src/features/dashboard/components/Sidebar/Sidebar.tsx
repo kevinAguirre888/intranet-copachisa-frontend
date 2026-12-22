@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { MdMoving, MdOutlineTrackChanges, MdOutline360 } from "react-icons/md";
+import { MdGroups } from "react-icons/md";
 import { SidebarHeader } from "./SidebarHeader";
 import { SidebarSection, type SidebarSectionProps } from "./SidebarSection";
 import { SidebarUser } from "./SidebarUser";
@@ -8,22 +8,12 @@ const iconClass = "size-5 shrink-0";
 
 const sections: SidebarSectionProps[] = [
   {
-    title: "Capital Humano",
+    title: "MÓDULOS",
     items: [
       {
-        label: "Desempeño",
-        icon: <MdMoving className={iconClass} />,
-        children: [
-          {
-            label: "Objetivos",
-            icon: <MdOutlineTrackChanges className={iconClass} />,
-            to: "/dashboard/capital-humano/objetivos",
-          },
-          {
-            label: "Evaluación 360°",
-            icon: <MdOutline360 className={iconClass} />,
-          },
-        ],
+        label: "Capital Humano",
+        icon: <MdGroups className={iconClass} />,
+        to: "/dashboard/capital-humano",
       },
     ],
   },
@@ -32,12 +22,10 @@ const sections: SidebarSectionProps[] = [
 export const Sidebar = () => {
   const [hover, setExpanded] = useState(false);
   const [menuAbierto, setMenuAbierto] = useState(false);
-  const [expandedKeys, setExpandedKeys] = useState<Set<string>>(new Set());
   const expanded = hover || menuAbierto;
 
   const cerrarDropdowns = () => {
     setExpanded(false);
-    setExpandedKeys(new Set());
   };
 
   return (
@@ -58,12 +46,7 @@ export const Sidebar = () => {
           className="flex flex-1 flex-col gap-6 overflow-y-auto overflow-x-hidden p-4"
         >
           {sections.map((section) => (
-            <SidebarSection
-              key={section.title}
-              {...section}
-              expandedKeys={expandedKeys}
-              onExpandedChange={setExpandedKeys}
-            />
+            <SidebarSection key={section.title} {...section} />
           ))}
         </nav>
         <SidebarUser onMenuOpenChange={setMenuAbierto} />
